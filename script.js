@@ -309,6 +309,8 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
         await signOut(auth);
         document.getElementById("authMessage").textContent = "Logout successful!";
         document.getElementById("transactionSection").style.display = "none";
+        document.getElementById("email").value = "";
+        document.getElementById("password").value = "";
         transactions = [];
         saveTransactions();
         updateDashboard();
