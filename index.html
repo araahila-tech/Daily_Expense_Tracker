@@ -3,108 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Expense Tracker</title>
+    <title>ExpenseFlow - Login</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="authSection">
-  <h2>Welcome</h2>
 
-  <input type="email" id="email" placeholder="Enter Email">
-  <input type="password" id="password" placeholder="Enter Password">
+    <div class="auth-container">
 
-  <button id="signupBtn">Sign Up</button>
-  <button id="loginBtn">Login</button>
-  <button id="logoutBtn">Logout</button>
+        <h1>ExpenseFlow</h1>
+        <p>Manage your money smartly.</p>
 
-  <p id="authMessage"></p>
- </div>
-    <div class="container">
+        <div class="auth-box">
 
-        <header>
-            <h1>Daily Expense Tracker</h1>
-            <p>Manage your money smartly!</p>
-        </header>
+            <h2>Welcome Back!</h2>
+            <p>Login to manage your expenses</p>
 
-        <section class="summary">
+            <form id="loginForm">
 
-            <div class="card">
-                <h3>Total Balance</h3>
-                <h2 id="balance">₹0</h2>
-            </div>
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-            <div class="card">
-                <h3>Total Income</h3>
-                <h2 id="income">₹0</h2>
-            </div>
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
 
-            <div class="card">
-                <h3>Total Expenses</h3>
-                <h2 id="expenses">₹0</h2>
-            </div>
-
-        </section>
-
-        <section class="form-section" id="transactionSection" style="display: none;">
-
-            <h2>Add Transaction</h2>
-
-            <form id="transactionForm">
-
-                <label>Transaction Type</label>
-                <select id="type">
-                    <option value="income">Income</option>
-                    <option value="expense">Expense</option>
-                </select>
-
-                <label>Description</label>
-                <input type="text" id="description"
-                placeholder="Example: Shopping" required>
-
-                <label>Category</label>
-                <select id="category">
-                    <option value="Food">Food</option>
-                    <option value="Travel">Travel</option>
-                    <option value="Shopping">Shopping</option>
-                    <option value="Education">Education</option>
-                    <option value="Salary">Salary</option>
-                    <option value="Other">Other</option>
-                </select>
-
-                <label>Amount (₹)</label>
-                <input type="number" id="amount"
-                placeholder="Enter amount" min="0.01"
-                step="0.01" required>
-
-                <label>Date</label>
-                <input type="date" id="date" required>
-
-                <button type="submit">Add Transaction</button>
+                <button type="submit" id="loginBtn">
+                    Login
+                </button>
 
             </form>
 
-        </section>
+            <p id="authMessage"></p>
 
-        <section class="history">
-
-            <h2>Transaction History</h2>
-
-            <label>Filter by Category</label>
-            <select id="filter">
-                <option value="All">All Categories</option>
-                <option value="Food">Food</option>
-                <option value="Travel">Travel</option>
-                <option value="Shopping">Shopping</option>
-                <option value="Education">Education</option>
-                <option value="Salary">Salary</option>
-                <option value="Other">Other</option>
-            </select>
-
-            <div id="transactionList">
-                <p>No transactions yet.</p>
+            <div class="signup-section">
+                <p>Don't have an account?</p>
+                <button type="button" id="signupBtn">
+                    Create Account
+                </button>
             </div>
 
-        </section>
+        </div>
 
     </div>
 
