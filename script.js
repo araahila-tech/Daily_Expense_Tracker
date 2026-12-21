@@ -1,4 +1,41 @@
-// Get HTML elements
+// Get HTML element
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDocs,
+  collection,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";  
+// TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyD7WtLfL0HJmR6_IsRDNTcXoBdufECFHF8",
+    authDomain: "daily-expense-tracker-4a949.firebaseapp.com",
+    projectId: "daily-expense-tracker-4a949",
+    storageBucket: "daily-expense-tracker-4a949.firebasestorage.app",
+    messagingSenderId: "504971975767",
+    appId: "1:504971975767:web:46f4e6ec9e3dd0325f5712",
+    measurementId: "G-HVBECQGT1B"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const analytics = getAnalytics(app);
 const transactionForm = document.getElementById("transactionForm");
 const typeInput = document.getElementById("type");
 const descriptionInput = document.getElementById("description");
@@ -44,7 +81,11 @@ function saveTransactions() {
 }
 
 // Add new transaction
-transactionForm.addEventListener("submit", function(event) {
+transactionForm.addEventListener("submit",async function(event) {
+    if (!auth.currentUser) {
+    alert("Please login first!");
+    return;
+}
 
     event.preventDefault();
 
@@ -68,7 +109,19 @@ transactionForm.addEventListener("submit", function(event) {
     }
 
     transactions.push(transaction);
+if (auth.currentUser) {
+    const userTransactions = collection(
+        db,
+        "users",
+        auth.currentUser.uid,
+        "transactions"
+    );
 
+    await setDoc(
+        doc(userTransactions, transaction.id),
+        transaction
+    );
+}
     saveTransactions();
     updateDashboard();
 
@@ -76,6 +129,23 @@ transactionForm.addEventListener("submit", function(event) {
     dateInput.value = new Date().toISOString().split("T")[0];
 });
 
+async function loadTransactions() {
+    if (!auth.currentUser) return;
+
+    const userTransactions = collection(
+        db,
+        "users",
+        auth.currentUser.uid,
+        "transactions"
+    );
+
+    const snapshot = await getDocs(userTransactions);
+
+    transactions = snapshot.docs.map(doc => doc.data());
+
+    saveTransactions();
+    updateDashboard();
+}
 // Update dashboard
 function updateDashboard() {
 
@@ -161,7 +231,20 @@ function displayTransactions() {
 }
 
 // Delete transaction
-function deleteTransaction(id) {
+async function deleteTransaction(id) {
+
+    if (auth.currentUser) {
+        const transactionRef = doc(
+            db,
+            "users",
+            auth.currentUser.uid,
+            "transactions",
+            id
+        );
+
+        await deleteDoc(transactionRef);
+        console.log("Firestore delete completed");
+    }
 
     transactions = transactions.filter(function(item) {
         return item.id !== id;
@@ -178,3 +261,56 @@ filterInput.addEventListener("change", function() {
 
 // Load dashboard when website opens
 updateDashboard();
+// Signup
+document.getElementById("signupBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  if (!email || !password) {
+    document.getElementById("authMessage").textContent =
+        "Please enter email and password!";
+    return;
+}
+if (password.length < 6) {
+    document.getElementById("authMessage").textContent =
+        "Password must be at least 6 characters!";
+    return;
+}
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    document.getElementById("authMessage").textContent = "Signup successful!";
+  } catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+});
+// Login
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  if (!email || !password) {
+    document.getElementById("authMessage").textContent =
+        "Please enter email and password!";
+    return;
+}
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    await loadTransactions();
+    document.getElementById("authMessage").textContent = "Login successful!";
+    document.getElementById("transactionSection").style.display = "block";  
+}
+   catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+});
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+        document.getElementById("authMessage").textContent = "Logout successful!";
+        document.getElementById("transactionSection").style.display = "none";
+    } catch (error) {
+        document.getElementById("authMessage").textContent = error.message;
+    }
+
+});

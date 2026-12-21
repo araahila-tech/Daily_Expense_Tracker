@@ -142,3 +142,30 @@ button:hover {
         flex-wrap: wrap;
     }
 }
+/* Final Design Polish */
+
+button {
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #2e8b57;
+    border-color: #2e8b57;
+}
+
+.card,
+.summary-card {
+    transition: 0.3s ease;
+}
+
+.card:hover,
+.summary-card:hover {
+    transform: translateY(-3px);
+}

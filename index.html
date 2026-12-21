@@ -7,7 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="authSection">
+  <h2>Welcome</h2>
 
+  <input type="email" id="email" placeholder="Enter Email">
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button id="signupBtn">Sign Up</button>
+  <button id="loginBtn">Login</button>
+  <button id="logoutBtn">Logout</button>
+
+  <p id="authMessage"></p>
+ </div>
     <div class="container">
 
         <header>
@@ -34,7 +45,7 @@
 
         </section>
 
-        <section class="form-section">
+        <section class="form-section" id="transactionSection" style="display: none;">
 
             <h2>Add Transaction</h2>
 
@@ -97,7 +108,7 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
 
 </body>
 </html>
