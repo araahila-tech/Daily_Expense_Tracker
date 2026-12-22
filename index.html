@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-brand">
+            <h1>ExpenseFlow<span>.</span></h1>
+            <p>Take control of your money.</p>
+        </div>
+
+        <div class="auth-box">
+
+            <div class="auth-heading">
+                <h2>Welcome Back!</h2>
+                <p>Login to manage your finances.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" id="loginBtn">
+                    Login to Account
+                </button>
+
+            </form>
+
+            <p id="authMessage"></p>
+
+            <div class="signup-section">
+                <p>New to ExpenseFlow?</p>
+                <button type="button" id="signupBtn">
+                    Create an Account
+                </button>
+            </div>
+
+        </div>
+
+        <p class="auth-footer">© 2026 ExpenseFlow. All rights reserved.</p>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
