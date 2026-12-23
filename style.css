@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 * {
     margin: 0;
     padding: 0;
@@ -672,5 +673,279 @@ body {
 
     .card h2 {
         font-size: 23px;
+    }
+=======
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f6fb;
+    color: #263247;
+}
+
+/* Login Page */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.auth-container > h1 {
+    color: #3657d6;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.auth-container > p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.auth-box h2 {
+    margin-bottom: 8px;
+}
+
+.auth-box > p {
+    color: #718096;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce1eb;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    border-color: #3657d6;
+}
+
+button {
+    border: none;
+    padding: 13px 18px;
+    border-radius: 8px;
+    background: #3657d6;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #2644b8;
+}
+
+#loginBtn {
+    width: 100%;
+    margin-top: 22px;
+}
+
+#authMessage {
+    color: #3657d6;
+    font-size: 13px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.signup-section {
+    text-align: center;
+    margin-top: 25px;
+    border-top: 1px solid #edf0f5;
+    padding-top: 20px;
+}
+
+.signup-section p {
+    color: #718096;
+    margin-bottom: 12px;
+}
+
+/* Dashboard */
+
+.dashboard-container {
+    width: 92%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    color: #3657d6;
+    font-size: 30px;
+}
+
+.dashboard-header p {
+    color: #718096;
+    margin-top: 5px;
+}
+
+.dashboard-container > h2 {
+    margin-bottom: 8px;
+}
+
+#dashboardMessage {
+    color: #718096;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* Summary Cards */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.card h3 {
+    color: #718096;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #263247;
+    overflow-wrap: anywhere;
+}
+
+/* Form and History */
+
+.form-section,
+.history {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.form-section h2,
+.history h2 {
+    margin-bottom: 20px;
+}
+
+.form-section button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+#filter {
+    max-width: 250px;
+    margin-bottom: 20px;
+}
+
+/* Transaction List */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.transaction-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.transaction-item p {
+    font-size: 13px;
+    color: #718096;
+}
+
+.transaction-item span {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.transaction-item button {
+    background: #e74c3c;
+    padding: 9px 13px;
+}
+
+.transaction-item button:hover {
+    background: #c0392b;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .form-section,
+    .history {
+        padding: 20px;
+    }
+
+    .transaction-item {
+        flex-wrap: wrap;
+    }
+
+    .transaction-item button {
+        margin-left: auto;
     }
 }
