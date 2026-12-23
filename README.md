@@ -43,6 +43,14 @@ A responsive web application to manage daily income and expenses with secure use
 
 [Add your GitHub Pages website link here]
 
+## Screenshots
+
+### Login Page
+![ExpenseFlow Login](screenshots/login.png)
+
+### Dashboard
+![ExpenseFlow Dashboard](screenshots/dashboard.png)
+
 ## Project Type
 
 Frontend Web Development with Firebase Integration
